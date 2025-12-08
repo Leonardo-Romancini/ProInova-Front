@@ -3,6 +3,8 @@ import "../components/css/Home.css";
 import { Link } from "react-router-dom";
 import isAuthenticated from "../../src/components/isAuthenticated"
 import MenuUsuario from "../../src/components/MenuUsuario"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 function Navbar() {
 
   const logado = isAuthenticated()
@@ -22,6 +24,9 @@ function Navbar() {
             placeholder="Busque inovação"
             className="pesquisa-input"
           />
+          <div className="divPesquisaBotao">
+            <button className="pesquisaBotao"><FontAwesomeIcon icon={faMagnifyingGlass} size="2x"/></button>
+          </div>
         </div>
 
         {logado ? (

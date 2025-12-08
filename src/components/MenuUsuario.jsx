@@ -48,6 +48,12 @@ function MenuUsuario() {
                         </span>
                         <a href="/meus-projetos">Meus projetos</a>
                     </div>
+                    <div className="menu-item">
+                        <span className="material-symbols-outlined">
+                            checklist_rtl
+                        </span>
+                        <a href="/estagio">Estágios de Dev</a>
+                    </div>
                     <p className="section-title">MINHA CONTA</p>
 
                     <div className="menu-item">
