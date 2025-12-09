@@ -5,6 +5,7 @@ import Cadastro from "./pages/cadastro/Cadastro";
 import ProjetoCriar from "./pages/projeto/ProjetoCriar";
 import Rotas from "./components/Rotas";
 import Estagio from "./pages/estagio/Estagio";
+import Area from "./pages/area/Area";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/cadastro" element={<Cadastro />}/>
         <Route path="/projeto-criar" element={<Rotas><ProjetoCriar /></Rotas>}></Route>
         <Route path="/estagio" element={<Rotas><Estagio /></Rotas>}></Route>
+        <Route path="/area" element={<Rotas><Area /></Rotas>}></Route>
       </Routes>
   );
 }

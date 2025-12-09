@@ -54,6 +54,12 @@ function MenuUsuario() {
                         </span>
                         <a href="/estagio">Estágios de Dev</a>
                     </div>
+                    <div className="menu-item">
+                        <span className="material-symbols-outlined">
+                        assignment_globe
+                        </span>
+                        <a href="/area">Áreas de Atuação</a>
+                    </div>
                     <p className="section-title">MINHA CONTA</p>
 
                     <div className="menu-item">

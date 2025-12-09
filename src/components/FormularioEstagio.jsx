@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft, faPlus, faCheck, faTrash, faPen } from "@fortawesome/free-solid-svg-icons";
 import "../components/css/FormularioEstagio.css";
 import "../components/css/Home.css";
+import { Link } from "react-router-dom";
 
 function FormularioEstagio() {
   const [nomeEstagio, setNomeEstagio] = useState("");
@@ -20,56 +19,38 @@ function FormularioEstagio() {
   };
 
   return (
-    <div className="page-container">
+      <div className="form-container">
+        <Link to="/home" className="btn-voltar">Voltar</Link>
 
-      {/* BOTÃO VOLTAR */}
-      <button className="back-btn">
-        <FontAwesomeIcon icon={faArrowLeft} /> Voltar
-      </button>
+        <h1 className="titulo">ESTÁGIO DE DESENVOLVIMENTO</h1>
 
-      {/* TÍTULO */}
-      <h1 className="titulo">ESTÁGIO DE DESENVOLVIMENTO</h1>
-
-      {/* FORM */}
-      <div className="form-section">
         <label>Nome do estágio:</label>
-        <input
-          value={nomeEstagio}
-          onChange={(e) => setNomeEstagio(e.target.value)}
-          placeholder="Nome do estágio"
-        />
+        <input type="text" className="input" placeholder="Nome do estágio" />
 
-        <div className="form-buttons">
-          <button className="add-btn">
-            <FontAwesomeIcon icon={faPlus} /> Adicionar área de atuação
-          </button>
+        <div className="linha">
+          <button className="btn-add">+ Adicionar estágio de dev</button>
+          <button className="btn-salvar">Salvar</button>
+        </div>
 
-          <button className="save-btn" onClick={adicionarEstagio}>
-            <FontAwesomeIcon icon={faCheck} /> Salvar
-          </button>
+        <h2 className="subtitulo">Estágios Criados</h2>
+
+        <div className="lista-estagios">
+          {[1, 2, 3, 4, 5].map((item, index) => (
+            <div key={index} className="estagio-linha">
+              <input
+                type="text"
+                className="input"
+                placeholder="Nome do estágio"
+              />
+
+              <div className="icons">
+                <span className="material-symbols-outlined">edit</span>
+                <span className="material-symbols-outlined delete">delete</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-
-      {/* LISTA */}
-      <h2 className="subtitulo">Estágios Criados</h2>
-
-      <div className="estagios-list">
-        {estagios.map((estagio) => (
-          <div key={estagio.id} className="estagio-item">
-            <input value={estagio.nome} readOnly />
-
-            <div className="icons">
-              <button className="edit-btn">
-                <FontAwesomeIcon icon={faPen} />
-              </button>
-              <button className="delete-btn" onClick={() => excluirEstagio(estagio.id)}>
-                <FontAwesomeIcon icon={faTrash} />
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }
 
